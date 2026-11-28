@@ -31,22 +31,51 @@ rule-providers:
     interval: 86400
 
 +rules:
-  - RULE-SET,github,GLOBAL
-  - RULE-SET,claude,GLOBAL
-  # ChatGPT and Codex
-  - RULE-SET,openai,GLOBAL
-  # Gemini and Antigravity
-  - RULE-SET,gemini,GLOBAL
-  - PROCESS-NAME,agy,GLOBAL
-  - PROCESS-NAME,language_server,GLOBAL
-  # Meta
-  - DOMAIN,muse.ai,GLOBAL
-  #国内
+  # 国内服务：按公司 / 产品线分组，统一直连
+
+  # 扣子（Coze）：AI 应用与 Agent 平台
+  - DOMAIN-SUFFIX,coze.cn,DIRECT
+  - DOMAIN-SUFFIX,coze.com,DIRECT
+
+  # 火山引擎：云服务与方舟基础设施
+  - DOMAIN-SUFFIX,volcengine.com,DIRECT
+  - DOMAIN-SUFFIX,volces.com,DIRECT
+
+  # 字节跳动：CDN、对象存储及海外业务资源
+  - DOMAIN-SUFFIX,byteimg.com,DIRECT
+  - DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
+  - DOMAIN-SUFFIX,bytecdntp.com,DIRECT
+  - DOMAIN-SUFFIX,byteoversea.com,DIRECT
+  - DOMAIN-SUFFIX,bytedance.com,DIRECT
+  - DOMAIN-SUFFIX,bytedance.org,DIRECT
+  - DOMAIN-KEYWORD,tos-cn,DIRECT
+
+  # 七牛云：对象存储、CDN 与 AI 服务
   - DOMAIN-SUFFIX,qiniu.com,DIRECT
   - DOMAIN-SUFFIX,qiniup.com,DIRECT
   - DOMAIN-SUFFIX,qnaigc.com,DIRECT
-  - DOMAIN-SUFFIX,volcengine.com,DIRECT
+
+  # 阿里云：云服务、API 与 OSS
   - DOMAIN-SUFFIX,aliyuncs.com,DIRECT
+
+  # DeepSeek：模型与 API
   - DOMAIN-SUFFIX,deepseek.com,DIRECT
+
+  # 月之暗面 / Kimi：模型与 API
   - DOMAIN-SUFFIX,moonshot.cn,DIRECT
+
+  # 智谱 AI / BigModel / GLM：模型与 API
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
+
+  # AI Developer 服务按用途分组
+  # 新配置中的策略组：PROXY / OpenAI / Google / Claude
+  - RULE-SET,github,PROXY
+  - RULE-SET,claude,Claude
+  # ChatGPT and Codex
+  - RULE-SET,openai,OpenAI
+  # Gemini and Antigravity
+  - RULE-SET,gemini,Google
+  - PROCESS-NAME,agy,Google
+  - PROCESS-NAME,language_server,Google
+  # Meta
+  - DOMAIN,muse.ai,PROXY
