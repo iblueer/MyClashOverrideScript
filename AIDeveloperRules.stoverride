@@ -30,6 +30,8 @@ rule-providers:
     path: ./ruleset/claude.yaml
     interval: 86400
 
+# AI 开发服务的 OpenAI / Google / Claude 策略组由 USA-ProxyChain.yaml 定义
+
 rules:
   # 国内服务：按公司 / 产品线分组，统一直连
 
