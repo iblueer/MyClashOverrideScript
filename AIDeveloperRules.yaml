@@ -70,8 +70,8 @@ rule-providers:
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
 
   # AI Developer 服务按用途分组
-  # 新配置中的策略组：PROXY / OpenAI / Google / Claude
-  - RULE-SET,github,PROXY
+  # 新配置中的策略组：Default Proxy / OpenAI / Google / Claude
+  - RULE-SET,github,Default Proxy
   - RULE-SET,claude,Claude
   # ChatGPT and Codex
   - RULE-SET,openai,OpenAI
@@ -80,4 +80,4 @@ rule-providers:
   - PROCESS-NAME,agy,Google
   - PROCESS-NAME,language_server,Google
   # Meta
-  - DOMAIN,muse.ai,PROXY
+  - DOMAIN,muse.ai,Default Proxy
