@@ -1,7 +1,11 @@
 name: maemoRules
 desc: Maemo Personal Rules
 # https://clashparty.org/docs/guide/override/yaml
+script:
+  shortcuts:
+    quic: network == 'udp' and dst_port == 443
 rules:
+  - SCRIPT,quic,REJECT,no-track
   - DOMAIN-SUFFIX,jiguang.cn,DIRECT
   - DOMAIN-SUFFIX,lunz.cn,DIRECT
   - DOMAIN-SUFFIX,ac.lunz.cn,DIRECT

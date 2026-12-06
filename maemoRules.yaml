@@ -2,6 +2,7 @@ name: maemoRules
 desc: Maemo Personal Rules
 # https://clashparty.org/docs/guide/override/yaml
 +rules:
+  - AND,((NETWORK,UDP),(DST-PORT,443)),REJECT
   - DOMAIN-SUFFIX,jiguang.cn,DIRECT
   - DOMAIN-SUFFIX,lunz.cn,DIRECT
   - DOMAIN-SUFFIX,ac.lunz.cn,DIRECT
