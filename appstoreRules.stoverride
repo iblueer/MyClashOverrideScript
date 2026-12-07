@@ -1,3 +1,4 @@
+#SUBSCRIBED https://raw.githubusercontent.com/iblueer/MyClashOverrideScript/refs/heads/main/appstoreRules.stoverride
 name: appstoreRules
 desc: Route App Store web links (apps.apple.com / itunes.apple.com) via proxy to avoid Geo-IP redirect to CN storefront
 rules:
