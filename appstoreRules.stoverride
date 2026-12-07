@@ -1,0 +1,6 @@
+name: appstoreRules
+desc: Route App Store web links (apps.apple.com / itunes.apple.com) via proxy to avoid Geo-IP redirect to CN storefront
+rules:
+  - DOMAIN,apps.apple.com,GLOBAL
+  - DOMAIN,itunes.apple.com,GLOBAL
+  - DOMAIN,macappstore.apple.com,GLOBAL
