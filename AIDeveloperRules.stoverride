@@ -78,6 +78,16 @@ rules:
   - RULE-SET,openai,OpenAI
   # Gemini and Antigravity
   - RULE-SET,gemini,Google
+  - DOMAIN-SUFFIX,gemini.google,Google
+  - DOMAIN-SUFFIX,gemini.gstatic.com,Google
+  - DOMAIN,geminiweb-pa.clients6.google.com,Google
+  - DOMAIN,alkalicore-pa.clients6.google.com,Google
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,Google
+  - DOMAIN,robinfrontend-pa.googleapis.com,Google
+  - DOMAIN,geller-pa.googleapis.com,Google
+  - DOMAIN,proactivebackend-pa.googleapis.com,Google
+  - DOMAIN,aisandbox-pa.googleapis.com,Google
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,Google
   - PROCESS-NAME,agy,Google
   - PROCESS-NAME,language_server,Google
   # Meta
