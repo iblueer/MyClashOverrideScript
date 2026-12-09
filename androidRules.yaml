@@ -1,0 +1,11 @@
+name: androidRules
+desc: Android & Mihomo/FlClash specific rules
+
++rules:
+  # Mihomo/FlClash 通配兜底（防止 Google 新增同类 -pa 后端接口）
+  - DOMAIN-REGEX,^.*-pa\.clients6\.google\.com$,Google
+  - DOMAIN-REGEX,^.*-pa\.googleapis\.com$,Google
+
+  # Android Gemini App 与 Google App 宿主包名
+  - PROCESS-NAME,com.google.android.apps.bard,Google
+  - PROCESS-NAME,com.google.android.googlequicksearchbox,Google

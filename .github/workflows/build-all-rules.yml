@@ -1,0 +1,43 @@
+name: Build allRules.js
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*.yaml"
+      - "scripts/build_all_rules.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Build allRules.js
+        run: python3 scripts/build_all_rules.py
+
+      - name: Commit updated allRules.js
+        run: |
+          if git diff --quiet allRules.js; then
+            echo "No changes to allRules.js"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add allRules.js
+          git commit -m "chore: rebuild allRules.js from YAML overrides [skip ci]"
+          git push
