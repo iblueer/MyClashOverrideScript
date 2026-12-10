@@ -69,6 +69,9 @@ rules:
   # 智谱 AI / BigModel / GLM：模型与 API
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
 
+  # AI 中转站
+  - DOMAIN,subapi.xiaoye.lol,DIRECT
+
   # AI Developer 服务按用途分组
   # 新配置中的策略组：Default Proxy / OpenAI / Google / Claude
   - RULE-SET,github,Default Proxy
