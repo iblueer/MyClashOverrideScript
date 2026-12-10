@@ -50,6 +50,7 @@ function main(config) {
     "DOMAIN-SUFFIX,deepseek.com,DIRECT",
     "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
     "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
+    "DOMAIN,subapi.xiaoye.lol,DIRECT",
     "RULE-SET,github,Default Proxy",
     "RULE-SET,claude,Claude",
     "RULE-SET,openai,OpenAI",
