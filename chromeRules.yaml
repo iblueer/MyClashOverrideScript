@@ -1,0 +1,17 @@
+#SUBSCRIBED https://raw.githubusercontent.com/iblueer/MyClashOverrideScript/refs/heads/main/chromeRules.yaml
+name: chromeRules
+desc: Route Chrome Variations, Optimization Guide, and built-in Gemini (Glic) domains via Google (US) proxy to prevent CN geo-lock
++rules:
+  # Chrome Variations Seed（决定 Local State 中的 variations_country）
+  - DOMAIN,clientservices.googleapis.com,Google
+
+  # Chrome 内置 AI / Optimization Guide / Glic 资格与模型下发
+  - DOMAIN,optimizationguide-pa.googleapis.com,Google
+  - DOMAIN,aida.googleapis.com,Google
+  - DOMAIN-SUFFIX,glic.google.com,Google
+
+  # Chrome 组件更新与客户端基础服务（避免命中 GEOSITE/GEOIP CN 直连）
+  - DOMAIN,update.googleapis.com,Google
+  - DOMAIN,chromewebdata.googleapis.com,Google
+  - DOMAIN,clients2.google.com,Google
+  - DOMAIN,clients4.google.com,Google
