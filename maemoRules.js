@@ -12,6 +12,7 @@ function main(config) {
     "DOMAIN-SUFFIX,www.affinity.studio,GLOBAL",
     "DOMAIN-SUFFIX,uspto.report,GLOBAL",
     "DOMAIN-SUFFIX,flomoapp.com,DIRECT",
+    "IP-CIDR,8.129.8.190/32,DIRECT",
   ];
 
   config.rules = [...prependRules, ...(config.rules || [])];
