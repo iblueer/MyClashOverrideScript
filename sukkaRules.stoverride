@@ -291,18 +291,19 @@ rules:
   - PROCESS-NAME,language_server,AI
   - DOMAIN,muse.ai,Default Proxy
 
-  # 轻量开发仓库 / 流媒体 / Telegram / Microsoft
+  # 轻量开发仓库 / 流媒体 / Telegram / Microsoft（大文件下载置于 microsoft_non_ip 与 cdn 之前，避免被 DOMAIN-KEYWORD,microsoft 截流）
   - RULE-SET,my_git,Default Proxy
   - RULE-SET,stream_non_ip,Streaming
   - RULE-SET,telegram_non_ip,Default Proxy
   - RULE-SET,microsoft_cdn_non_ip,DIRECT
-  - RULE-SET,microsoft_non_ip,Default Proxy
-
-  # 常见静态 CDN / 大文件下载 / 国内与海外通用域名
-  - RULE-SET,cdn_domainset,Default Proxy
-  - RULE-SET,cdn_non_ip,Default Proxy
+  - DOMAIN-SUFFIX,onecdn.static.microsoft,Download
   - RULE-SET,download_domainset,Download
   - RULE-SET,download_non_ip,Download
+  - RULE-SET,microsoft_non_ip,Default Proxy
+
+  # 常见静态 CDN / 国内与海外通用域名
+  - RULE-SET,cdn_domainset,Default Proxy
+  - RULE-SET,cdn_non_ip,Default Proxy
   - RULE-SET,domestic_non_ip,DIRECT
   - RULE-SET,global_non_ip,Default Proxy
 
