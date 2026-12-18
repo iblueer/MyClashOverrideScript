@@ -291,33 +291,18 @@ rules:
   - PROCESS-NAME,language_server,AI
   - DOMAIN,muse.ai,Default Proxy
 
-  # GitHub（置于 cdn / download / global 之前，避免被静态 CDN 规则抢先匹配）
-  - DOMAIN-SUFFIX,github.com,GitHub
-  - DOMAIN-SUFFIX,github.io,GitHub
-  - DOMAIN-SUFFIX,github.dev,GitHub
-  - DOMAIN-SUFFIX,github.blog,GitHub
-  - DOMAIN-SUFFIX,github.media,GitHub
-  - DOMAIN-SUFFIX,githubapp.com,GitHub
-  - DOMAIN-SUFFIX,githubassets.com,GitHub
-  - DOMAIN-SUFFIX,githubstatus.com,GitHub
-  - DOMAIN-SUFFIX,githubcopilot.com,GitHub
-  - DOMAIN-SUFFIX,githubpreview.dev,GitHub
-  - DOMAIN-SUFFIX,githubusercontent.com,GitHub
-  - DOMAIN-SUFFIX,rawgithub.com,GitHub
-  - DOMAIN,raw.github.com,GitHub
-  - RULE-SET,my_git,GitHub
-
-  # 流媒体 / Telegram / Microsoft
+  # 轻量开发仓库 / 流媒体 / Telegram / Microsoft
+  - RULE-SET,my_git,Default Proxy
   - RULE-SET,stream_non_ip,Streaming
   - RULE-SET,telegram_non_ip,Default Proxy
   - RULE-SET,microsoft_cdn_non_ip,DIRECT
   - RULE-SET,microsoft_non_ip,Default Proxy
 
-  # 常见静态 CDN / 下载 / 国内与海外通用域名
+  # 常见静态 CDN / 大文件下载 / 国内与海外通用域名
   - RULE-SET,cdn_domainset,Default Proxy
   - RULE-SET,cdn_non_ip,Default Proxy
-  - RULE-SET,download_domainset,Default Proxy
-  - RULE-SET,download_non_ip,Default Proxy
+  - RULE-SET,download_domainset,Download
+  - RULE-SET,download_non_ip,Download
   - RULE-SET,domestic_non_ip,DIRECT
   - RULE-SET,global_non_ip,Default Proxy
 
