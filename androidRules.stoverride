@@ -1,0 +1,12 @@
+#SUBSCRIBED https://raw.githubusercontent.com/iblueer/MyClashOverrideScript/refs/heads/main/androidRules.stoverride
+name: androidRules
+desc: Android & Stash specific rules
+
+rules:
+  # 通配兜底（防止 Google 新增同类 -pa 后端接口）
+  - DOMAIN-REGEX,^.*-pa\.clients6\.google\.com$,AI
+  - DOMAIN-REGEX,^.*-pa\.googleapis\.com$,AI
+
+  # Android Gemini App 与 Google App 宿主包名
+  - PROCESS-NAME,com.google.android.apps.bard,AI
+  - PROCESS-NAME,com.google.android.googlequicksearchbox,AI
