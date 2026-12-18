@@ -273,11 +273,21 @@ rules:
   - RULE-SET,lan_non_ip,DIRECT
   - RULE-SET,direct_non_ip,DIRECT
 
-  # 去广告与隐私拦截
+  # 去广告与隐私拦截（高频后台遥测前置静默丢包，PCDN 用 REJECT-NO-DROP 防自动升级卡视频）
   - RULE-SET,reject_non_ip_drop,REJECT-DROP
+  - DOMAIN-SUFFIX,mdt.qq.com,REJECT-DROP
+  - DOMAIN-SUFFIX,rmonitor.qq.com,REJECT-DROP
+  - DOMAIN-SUFFIX,aegis.qq.com,REJECT-DROP
+  - DOMAIN-SUFFIX,rumt-zh.com,REJECT-DROP
+  - DOMAIN-SUFFIX,galileotelemetry.tencent.com,REJECT-DROP
+  - DOMAIN,report.idqqimg.com,REJECT-DROP
+  - DOMAIN,badjs.weixinbridge.com,REJECT-DROP
+  - DOMAIN,feedbackws.icloud.com,REJECT-DROP
+  - DOMAIN-SUFFIX,metrics-config.icloud.com,REJECT-DROP
+  - DOMAIN-SUFFIX,growingio.com,REJECT-DROP
   - RULE-SET,reject_domainset,REJECT
   - RULE-SET,reject_non_ip,REJECT
-  - RULE-SET,reject_non_ip_no_drop,REJECT
+  - RULE-SET,reject_non_ip_no_drop,REJECT-NO-DROP
 
   # Apple
   - RULE-SET,apple_cn_non_ip,DIRECT
