@@ -6,33 +6,245 @@ function main(config) {
     {},
     config["rule-providers"] || {},
     {
-    "github": {
+    "lan_non_ip": {
       "type": "http",
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml",
-      "path": "./ruleset/github.yaml",
-      "interval": 86400
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/lan.txt",
+      "path": "./ruleset/sukka/lan_non_ip.txt",
+      "interval": 43200
     },
-    "openai": {
+    "direct_non_ip": {
       "type": "http",
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml",
-      "path": "./ruleset/openai.yaml",
-      "interval": 86400
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/direct.txt",
+      "path": "./ruleset/sukka/direct_non_ip.txt",
+      "interval": 43200
     },
-    "gemini": {
+    "reject_non_ip_drop": {
       "type": "http",
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml",
-      "path": "./ruleset/gemini.yaml",
-      "interval": 86400
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/reject-drop.txt",
+      "path": "./ruleset/sukka/reject_non_ip_drop.txt",
+      "interval": 43200
     },
-    "claude": {
+    "reject_domainset": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/domainset/reject.txt",
+      "path": "./ruleset/sukka/reject_domainset.txt",
+      "interval": 43200
+    },
+    "reject_non_ip": {
       "type": "http",
       "behavior": "classical",
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml",
-      "path": "./ruleset/claude.yaml",
-      "interval": 86400
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/reject.txt",
+      "path": "./ruleset/sukka/reject_non_ip.txt",
+      "interval": 43200
+    },
+    "reject_non_ip_no_drop": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/reject-no-drop.txt",
+      "path": "./ruleset/sukka/reject_non_ip_no_drop.txt",
+      "interval": 43200
+    },
+    "apple_cn_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/apple_cn.txt",
+      "path": "./ruleset/sukka/apple_cn_non_ip.txt",
+      "interval": 43200
+    },
+    "apple_cdn": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/domainset/apple_cdn.txt",
+      "path": "./ruleset/sukka/apple_cdn.txt",
+      "interval": 43200
+    },
+    "apple_intelligence_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/apple_intelligence.txt",
+      "path": "./ruleset/sukka/apple_intelligence_non_ip.txt",
+      "interval": 43200
+    },
+    "apple_services_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/apple_services.txt",
+      "path": "./ruleset/sukka/apple_services_non_ip.txt",
+      "interval": 43200
+    },
+    "ai_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/ai.txt",
+      "path": "./ruleset/sukka/ai_non_ip.txt",
+      "interval": 43200
+    },
+    "my_git": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/my_git.txt",
+      "path": "./ruleset/sukka/my_git.txt",
+      "interval": 43200
+    },
+    "stream_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/stream.txt",
+      "path": "./ruleset/sukka/stream_non_ip.txt",
+      "interval": 43200
+    },
+    "telegram_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/telegram.txt",
+      "path": "./ruleset/sukka/telegram_non_ip.txt",
+      "interval": 43200
+    },
+    "microsoft_cdn_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/microsoft_cdn.txt",
+      "path": "./ruleset/sukka/microsoft_cdn_non_ip.txt",
+      "interval": 43200
+    },
+    "microsoft_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/microsoft.txt",
+      "path": "./ruleset/sukka/microsoft_non_ip.txt",
+      "interval": 43200
+    },
+    "cdn_domainset": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/domainset/cdn.txt",
+      "path": "./ruleset/sukka/cdn_domainset.txt",
+      "interval": 43200
+    },
+    "cdn_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/cdn.txt",
+      "path": "./ruleset/sukka/cdn_non_ip.txt",
+      "interval": 43200
+    },
+    "download_domainset": {
+      "type": "http",
+      "behavior": "domain",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/domainset/download.txt",
+      "path": "./ruleset/sukka/download_domainset.txt",
+      "interval": 43200
+    },
+    "download_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/download.txt",
+      "path": "./ruleset/sukka/download_non_ip.txt",
+      "interval": 43200
+    },
+    "domestic_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/domestic.txt",
+      "path": "./ruleset/sukka/domestic_non_ip.txt",
+      "interval": 43200
+    },
+    "global_non_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/non_ip/global.txt",
+      "path": "./ruleset/sukka/global_non_ip.txt",
+      "interval": 43200
+    },
+    "lan_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/lan.txt",
+      "path": "./ruleset/sukka/lan_ip.txt",
+      "interval": 43200
+    },
+    "reject_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/reject.txt",
+      "path": "./ruleset/sukka/reject_ip.txt",
+      "interval": 43200
+    },
+    "apple_services_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/apple_services.txt",
+      "path": "./ruleset/sukka/apple_services_ip.txt",
+      "interval": 43200
+    },
+    "ai_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/ai.txt",
+      "path": "./ruleset/sukka/ai_ip.txt",
+      "interval": 43200
+    },
+    "stream_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/stream.txt",
+      "path": "./ruleset/sukka/stream_ip.txt",
+      "interval": 43200
+    },
+    "telegram_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/telegram.txt",
+      "path": "./ruleset/sukka/telegram_ip.txt",
+      "interval": 43200
+    },
+    "domestic_ip": {
+      "type": "http",
+      "behavior": "classical",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/domestic.txt",
+      "path": "./ruleset/sukka/domestic_ip.txt",
+      "interval": 43200
+    },
+    "china_ip": {
+      "type": "http",
+      "behavior": "ipcidr",
+      "format": "text",
+      "url": "https://ruleset.skk.moe/Clash/ip/china_ip.txt",
+      "path": "./ruleset/sukka/china_ip.txt",
+      "interval": 43200
     }
   }
   );
@@ -51,7 +263,7 @@ function main(config) {
     "DOMAIN-SUFFIX,www.affinity.studio,GLOBAL",
     "DOMAIN-SUFFIX,uspto.report,GLOBAL",
     "DOMAIN-SUFFIX,flomoapp.com,DIRECT",
-    "IP-CIDR,8.129.8.190/32,DIRECT",
+    "IP-CIDR,8.129.8.190/32,DIRECT,no-resolve",
 
     // appstoreRules.yaml
     "DOMAIN,apps.apple.com,GLOBAL",
@@ -68,7 +280,23 @@ function main(config) {
     "DOMAIN-SUFFIX,payme.com.hk,DIRECT",
     "DOMAIN,hsbchkm.hsbc.com.hk,DIRECT",
 
-    // AIDeveloperRules.yaml
+    // chromeRules.yaml
+    "DOMAIN,clientservices.googleapis.com,AI",
+    "DOMAIN,optimizationguide-pa.googleapis.com,AI",
+    "DOMAIN,aida.googleapis.com,AI",
+    "DOMAIN-SUFFIX,glic.google.com,AI",
+    "DOMAIN,update.googleapis.com,AI",
+    "DOMAIN,chromewebdata.googleapis.com,AI",
+    "DOMAIN,clients2.google.com,AI",
+    "DOMAIN,clients4.google.com,AI",
+
+    // androidRules.yaml
+    "DOMAIN-REGEX,^.*-pa\\.clients6\\.google\\.com$,AI",
+    "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,AI",
+    "PROCESS-NAME,com.google.android.apps.bard,AI",
+    "PROCESS-NAME,com.google.android.googlequicksearchbox,AI",
+
+    // sukkaRules.yaml
     "DOMAIN-SUFFIX,coze.cn,DIRECT",
     "DOMAIN-SUFFIX,coze.com,DIRECT",
     "DOMAIN-SUFFIX,volcengine.com,DIRECT",
@@ -88,39 +316,52 @@ function main(config) {
     "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
     "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
     "DOMAIN,subapi.xiaoye.lol,DIRECT",
-    "RULE-SET,github,GitHub",
-    "RULE-SET,claude,Claude",
-    "RULE-SET,openai,OpenAI",
-    "RULE-SET,gemini,Google",
-    "DOMAIN-SUFFIX,gemini.google,Google",
-    "DOMAIN-SUFFIX,gemini.gstatic.com,Google",
-    "DOMAIN,geminiweb-pa.clients6.google.com,Google",
-    "DOMAIN,alkalicore-pa.clients6.google.com,Google",
-    "DOMAIN,alkalimakersuite-pa.clients6.google.com,Google",
-    "DOMAIN,robinfrontend-pa.googleapis.com,Google",
-    "DOMAIN,geller-pa.googleapis.com,Google",
-    "DOMAIN,proactivebackend-pa.googleapis.com,Google",
-    "DOMAIN,aisandbox-pa.googleapis.com,Google",
-    "DOMAIN-SUFFIX,generativelanguage.googleapis.com,Google",
-    "PROCESS-NAME,agy,Google",
-    "PROCESS-NAME,language_server,Google",
+    "RULE-SET,lan_non_ip,DIRECT",
+    "RULE-SET,direct_non_ip,DIRECT",
+    "RULE-SET,reject_non_ip_drop,REJECT-DROP",
+    "RULE-SET,reject_domainset,REJECT",
+    "RULE-SET,reject_non_ip,REJECT",
+    "RULE-SET,reject_non_ip_no_drop,REJECT",
+    "RULE-SET,apple_cn_non_ip,DIRECT",
+    "RULE-SET,apple_cdn,DIRECT",
+    "RULE-SET,apple_intelligence_non_ip,AI",
+    "RULE-SET,apple_services_non_ip,Apple",
+    "RULE-SET,ai_non_ip,AI",
+    "PROCESS-NAME,agy,AI",
+    "PROCESS-NAME,language_server,AI",
     "DOMAIN,muse.ai,Default Proxy",
-
-    // androidRules.yaml
-    "DOMAIN-REGEX,^.*-pa\\.clients6\\.google\\.com$,Google",
-    "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,Google",
-    "PROCESS-NAME,com.google.android.apps.bard,Google",
-    "PROCESS-NAME,com.google.android.googlequicksearchbox,Google",
-
-    // chromeRules.yaml
-    "DOMAIN,clientservices.googleapis.com,Google",
-    "DOMAIN,optimizationguide-pa.googleapis.com,Google",
-    "DOMAIN,aida.googleapis.com,Google",
-    "DOMAIN-SUFFIX,glic.google.com,Google",
-    "DOMAIN,update.googleapis.com,Google",
-    "DOMAIN,chromewebdata.googleapis.com,Google",
-    "DOMAIN,clients2.google.com,Google",
-    "DOMAIN,clients4.google.com,Google",
+    "DOMAIN-SUFFIX,github.com,GitHub",
+    "DOMAIN-SUFFIX,github.io,GitHub",
+    "DOMAIN-SUFFIX,github.dev,GitHub",
+    "DOMAIN-SUFFIX,github.blog,GitHub",
+    "DOMAIN-SUFFIX,github.media,GitHub",
+    "DOMAIN-SUFFIX,githubapp.com,GitHub",
+    "DOMAIN-SUFFIX,githubassets.com,GitHub",
+    "DOMAIN-SUFFIX,githubstatus.com,GitHub",
+    "DOMAIN-SUFFIX,githubcopilot.com,GitHub",
+    "DOMAIN-SUFFIX,githubpreview.dev,GitHub",
+    "DOMAIN-SUFFIX,githubusercontent.com,GitHub",
+    "DOMAIN-SUFFIX,rawgithub.com,GitHub",
+    "DOMAIN,raw.github.com,GitHub",
+    "RULE-SET,my_git,GitHub",
+    "RULE-SET,stream_non_ip,Streaming",
+    "RULE-SET,telegram_non_ip,Default Proxy",
+    "RULE-SET,microsoft_cdn_non_ip,DIRECT",
+    "RULE-SET,microsoft_non_ip,Default Proxy",
+    "RULE-SET,cdn_domainset,Default Proxy",
+    "RULE-SET,cdn_non_ip,Default Proxy",
+    "RULE-SET,download_domainset,Default Proxy",
+    "RULE-SET,download_non_ip,Default Proxy",
+    "RULE-SET,domestic_non_ip,DIRECT",
+    "RULE-SET,global_non_ip,Default Proxy",
+    "RULE-SET,lan_ip,DIRECT",
+    "RULE-SET,reject_ip,REJECT",
+    "RULE-SET,apple_services_ip,Apple",
+    "RULE-SET,ai_ip,AI",
+    "RULE-SET,stream_ip,Streaming",
+    "RULE-SET,telegram_ip,Default Proxy",
+    "RULE-SET,domestic_ip,DIRECT",
+    "RULE-SET,china_ip,DIRECT",
   ];
 
   config.rules = [...prependRules, ...(config.rules || [])];
