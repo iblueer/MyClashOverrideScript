@@ -265,7 +265,7 @@ rule-providers:
   - DOMAIN-SUFFIX,deepseek.com,DIRECT
   - DOMAIN-SUFFIX,moonshot.cn,DIRECT
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
-  - DOMAIN,subapi.xiaoye.lol,DIRECT
+  - DOMAIN-SUFFIX,ikunai.net,DIRECT
 
   # =====================================================================
   # 2. Non-IP 规则（全部位于 IP 规则之前，防止提前触发 DNS 解析污染）

@@ -315,7 +315,7 @@ function main(config) {
     "DOMAIN-SUFFIX,deepseek.com,DIRECT",
     "DOMAIN-SUFFIX,moonshot.cn,DIRECT",
     "DOMAIN-SUFFIX,bigmodel.cn,DIRECT",
-    "DOMAIN,subapi.xiaoye.lol,DIRECT",
+    "DOMAIN-SUFFIX,ikunai.net,DIRECT",
     "RULE-SET,lan_non_ip,DIRECT",
     "RULE-SET,direct_non_ip,DIRECT",
     "RULE-SET,reject_non_ip_drop,REJECT-DROP",
