@@ -331,6 +331,7 @@ function main(config) {
     "DOMAIN-SUFFIX,growingio.com,REJECT-DROP",
     "RULE-SET,reject_domainset,REJECT",
     "RULE-SET,reject_non_ip,REJECT",
+    "DOMAIN-SUFFIX,yirujs.com,DIRECT",
     "RULE-SET,reject_non_ip_no_drop,REJECT",
     "RULE-SET,apple_cn_non_ip,DIRECT",
     "RULE-SET,apple_cdn,DIRECT",
