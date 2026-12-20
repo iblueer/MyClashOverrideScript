@@ -257,18 +257,18 @@ function main(config) {
     "DOMAIN-SUFFIX,ac.lunz.cn,DIRECT",
     "DOMAIN-SUFFIX,lunztech.cn,DIRECT",
     "DOMAIN-SUFFIX,umeng.com,DIRECT",
-    "DOMAIN-SUFFIX,kreadoai.com,GLOBAL",
+    "DOMAIN-SUFFIX,kreadoai.com,Default Proxy",
     "DOMAIN-SUFFIX,railgun.tech,DIRECT",
     "DOMAIN-SUFFIX,maemo.cc,DIRECT",
-    "DOMAIN-SUFFIX,www.affinity.studio,GLOBAL",
-    "DOMAIN-SUFFIX,uspto.report,GLOBAL",
+    "DOMAIN-SUFFIX,www.affinity.studio,Default Proxy",
+    "DOMAIN-SUFFIX,uspto.report,Default Proxy",
     "DOMAIN-SUFFIX,flomoapp.com,DIRECT",
     "IP-CIDR,8.129.8.190/32,DIRECT,no-resolve",
 
     // appstoreRules.yaml
-    "DOMAIN,apps.apple.com,GLOBAL",
-    "DOMAIN,itunes.apple.com,GLOBAL",
-    "DOMAIN,macappstore.apple.com,GLOBAL",
+    "DOMAIN-SUFFIX,apps.apple.com,Default Proxy",
+    "DOMAIN,itunes.apple.com,Default Proxy",
+    "DOMAIN,macappstore.apple.com,Default Proxy",
 
     // hsbchkRules.yaml
     "DOMAIN-SUFFIX,hsbc.com.hk,DIRECT",
