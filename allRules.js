@@ -329,6 +329,8 @@ function main(config) {
     "DOMAIN,feedbackws.icloud.com,REJECT-DROP",
     "DOMAIN-SUFFIX,metrics-config.icloud.com,REJECT-DROP",
     "DOMAIN-SUFFIX,growingio.com,REJECT-DROP",
+    "DOMAIN,t2.xiaohongshu.com,DIRECT",
+    "DOMAIN,apm-fe.xiaohongshu.com,DIRECT",
     "RULE-SET,reject_domainset,REJECT",
     "RULE-SET,reject_non_ip,REJECT",
     "DOMAIN-SUFFIX,yirujs.com,DIRECT",

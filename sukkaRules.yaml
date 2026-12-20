@@ -285,6 +285,9 @@ rule-providers:
   - DOMAIN,feedbackws.icloud.com,REJECT-DROP
   - DOMAIN-SUFFIX,metrics-config.icloud.com,REJECT-DROP
   - DOMAIN-SUFFIX,growingio.com,REJECT-DROP
+  # 小红书埋点/前端监控被 reject_domainset 拦截后会在代理层挂起堆积，触发 ERR_INSUFFICIENT_RESOURCES 导致帖子加载失败自动收起
+  - DOMAIN,t2.xiaohongshu.com,DIRECT
+  - DOMAIN,apm-fe.xiaohongshu.com,DIRECT
   - RULE-SET,reject_domainset,REJECT
   - RULE-SET,reject_non_ip,REJECT
   # B 站部分 upos-sz-mirrorhwo1 音频/视频流会 302 跳转到 yirujs.com，避免被 reject_non_ip_no_drop 一锅端导致 4004
