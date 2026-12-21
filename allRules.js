@@ -266,7 +266,7 @@ function main(config) {
     "IP-CIDR,8.129.8.190/32,DIRECT,no-resolve",
 
     // appstoreRules.yaml
-    "DOMAIN-SUFFIX,apps.apple.com,Default Proxy",
+    "DOMAIN,apps.apple.com,Default Proxy",
     "DOMAIN,itunes.apple.com,Default Proxy",
     "DOMAIN,macappstore.apple.com,Default Proxy",
 
