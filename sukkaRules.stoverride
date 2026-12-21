@@ -265,7 +265,6 @@ rules:
   - DOMAIN-SUFFIX,deepseek.com,DIRECT
   - DOMAIN-SUFFIX,moonshot.cn,DIRECT
   - DOMAIN-SUFFIX,bigmodel.cn,DIRECT
-  - DOMAIN-SUFFIX,ikunai.net,DIRECT
 
   # =====================================================================
   # 2. Non-IP 规则（全部位于 IP 规则之前，防止提前触发 DNS 解析污染）
@@ -305,6 +304,7 @@ rules:
   - PROCESS-NAME,agy,AI
   - PROCESS-NAME,language_server,AI
   - DOMAIN,muse.ai,Default Proxy
+  - DOMAIN-SUFFIX,ikunai.net,Default Proxy
 
   # 轻量开发仓库 / 流媒体 / Telegram / Microsoft（大文件下载置于 microsoft_non_ip 与 cdn 之前，避免被 DOMAIN-KEYWORD,microsoft 截流）
   - RULE-SET,my_git,Default Proxy
