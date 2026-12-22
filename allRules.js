@@ -350,7 +350,7 @@ function main(config) {
     "DOMAIN-SUFFIX,onecdn.static.microsoft,Download",
     "RULE-SET,download_domainset,Download",
     "RULE-SET,download_non_ip,Download",
-    "RULE-SET,microsoft_non_ip,Default Proxy",
+    "RULE-SET,microsoft_non_ip,Microsoft",
     "RULE-SET,cdn_domainset,Default Proxy",
     "RULE-SET,cdn_non_ip,Default Proxy",
     "RULE-SET,domestic_non_ip,DIRECT",

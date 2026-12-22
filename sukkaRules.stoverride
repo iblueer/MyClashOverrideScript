@@ -314,7 +314,7 @@ rules:
   - DOMAIN-SUFFIX,onecdn.static.microsoft,Download
   - RULE-SET,download_domainset,Download
   - RULE-SET,download_non_ip,Download
-  - RULE-SET,microsoft_non_ip,Default Proxy
+  - RULE-SET,microsoft_non_ip,Microsoft
 
   # 常见静态 CDN / 国内与海外通用域名
   - RULE-SET,cdn_domainset,Default Proxy
