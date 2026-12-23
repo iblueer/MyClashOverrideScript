@@ -289,8 +289,13 @@ rules:
   - DOMAIN,apm-fe.xiaohongshu.com,DIRECT
   - RULE-SET,reject_domainset,REJECT
   - RULE-SET,reject_non_ip,REJECT
-  # B 站部分 upos-sz-mirrorhwo1 音频/视频流会 302 跳转到 yirujs.com，避免被 reject_non_ip_no_drop 一锅端导致 4004
+  # B 站部分高码率音频与 AV1/4K 视频流主备全下发 MCDN/PCDN（无 upos 官方 CDN 兜底），避免被 reject_non_ip_no_drop 拦截导致 4004
   - DOMAIN-SUFFIX,yirujs.com,DIRECT
+  - DOMAIN-SUFFIX,mountaintoys.cn,DIRECT
+  - DOMAIN-SUFFIX,mcdn.bilivideo.cn,DIRECT
+  - DOMAIN-SUFFIX,mcdn.bilivideo.com,DIRECT
+  - DOMAIN-SUFFIX,szbdyd.com,DIRECT
+  - DOMAIN-WILDCARD,upos-sz-302*.bilivideo.com,DIRECT
   - RULE-SET,reject_non_ip_no_drop,REJECT-NO-DROP
 
   # Apple
