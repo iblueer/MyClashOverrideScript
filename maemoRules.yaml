@@ -11,7 +11,8 @@ desc: Maemo Personal Rules
   - DOMAIN-SUFFIX,umeng.com,DIRECT
   - DOMAIN-SUFFIX,kreadoai.com,Default Proxy
   - DOMAIN-SUFFIX,railgun.tech,DIRECT
-  - DOMAIN-SUFFIX,maemo.cc,DIRECT
+  - DOMAIN,sub.maemo.cc,Default Proxy
+  - DOMAIN-SUFFIX,maemo.cc,Default Proxy
   - DOMAIN-SUFFIX,www.affinity.studio,Default Proxy
   - DOMAIN-SUFFIX,uspto.report,Default Proxy
   - DOMAIN-SUFFIX,flomoapp.com,DIRECT
