@@ -249,6 +249,37 @@ function main(config) {
   }
   );
 
+  const newGroups = [
+    {
+      "name": "Google",
+      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png",
+      "type": "select",
+      "proxies": [
+        "美国家宽链式 (自动容灾)",
+        "中转-自动容灾",
+        "中转服务器 (VLESS Reality)",
+        "中转服务器 (Hysteria2)",
+        "Default Proxy",
+        "DIRECT"
+      ]
+    }
+  ];
+  config["proxy-groups"] = (() => {
+    const groups = [...(config["proxy-groups"] || [])];
+    let idx = groups.findIndex((g) => g.name === "Microsoft");
+    if (idx === -1) {
+      idx = groups.findIndex((g) => g.name === "Apple");
+      if (idx === -1) {
+        groups.push(...newGroups);
+      } else {
+        groups.splice(idx + 1, 0, ...newGroups);
+      }
+    } else {
+      groups.splice(idx, 0, ...newGroups);
+    }
+    return groups;
+})();
+
   const prependRules = [
     // maemoRules.yaml
     "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
@@ -351,14 +382,21 @@ function main(config) {
     "DOMAIN-SUFFIX,ikunai.net,Default Proxy",
     "RULE-SET,my_git,Default Proxy",
     "RULE-SET,stream_non_ip,Streaming",
-    "DOMAIN-KEYWORD,google,AI",
-    "DOMAIN-SUFFIX,gmail.com,AI",
-    "DOMAIN-SUFFIX,gstatic.com,AI",
-    "DOMAIN-SUFFIX,ggpht.com,AI",
-    "DOMAIN-SUFFIX,googleusercontent.com,AI",
-    "DOMAIN-SUFFIX,googlesource.com,AI",
-    "DOMAIN-SUFFIX,recaptcha.net,AI",
-    "DOMAIN-SUFFIX,blogger.com,AI",
+    "DOMAIN-SUFFIX,gemini.google,AI",
+    "DOMAIN-SUFFIX,gemini.google.com,AI",
+    "DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI",
+    "DOMAIN-SUFFIX,aistudio.google.com,AI",
+    "DOMAIN-SUFFIX,deepmind.google,AI",
+    "DOMAIN-SUFFIX,notebooklm.google,AI",
+    "DOMAIN-SUFFIX,notebooklm.google.com,AI",
+    "DOMAIN-KEYWORD,google,Google",
+    "DOMAIN-SUFFIX,gmail.com,Google",
+    "DOMAIN-SUFFIX,gstatic.com,Google",
+    "DOMAIN-SUFFIX,ggpht.com,Google",
+    "DOMAIN-SUFFIX,googleusercontent.com,Google",
+    "DOMAIN-SUFFIX,googlesource.com,Google",
+    "DOMAIN-SUFFIX,recaptcha.net,Google",
+    "DOMAIN-SUFFIX,blogger.com,Google",
     "DOMAIN-SUFFIX,youtu.be,Streaming",
     "RULE-SET,telegram_non_ip,Default Proxy",
     "RULE-SET,microsoft_cdn_non_ip,DIRECT",

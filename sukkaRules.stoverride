@@ -2,6 +2,19 @@
 name: sukkaRules
 desc: Sukka Ruleset + AI Developer & China Direct Rules
 
+# 独立 Google 分组（默认走美国家宽，与 AI 分组默认一致；供 sukkaRules 的 Google 域名块引用）
+proxy-groups:
+  - name: Google
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+    type: select
+    proxies:
+      - 美国家宽链式 (自动容灾)
+      - 中转-自动容灾
+      - 中转服务器 (VLESS Reality)
+      - 中转服务器 (Hysteria2)
+      - Default Proxy
+      - DIRECT
+
 rule-providers:
   lan_non_ip:
     type: http
