@@ -255,11 +255,9 @@ function main(config) {
       "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png",
       "type": "select",
       "proxies": [
-        "美国家宽链式 (自动容灾)",
-        "中转-自动容灾",
-        "中转服务器 (VLESS Reality)",
-        "中转服务器 (Hysteria2)",
+        "AI",
         "Default Proxy",
+        "中转-自动容灾",
         "DIRECT"
       ]
     }

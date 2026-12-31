@@ -8,11 +8,11 @@ desc: Sukka Ruleset + AI Developer & China Direct Rules
     icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
     type: select
     proxies:
-      - 美国家宽链式 (自动容灾)
-      - 中转-自动容灾
-      - 中转服务器 (VLESS Reality)
-      - 中转服务器 (Hysteria2)
+      # 只引用订阅里已有的分组（规则本身已依赖这些名字），不引用具体节点名，
+      # 避免订阅重命名节点时导致整个配置校验失败
+      - AI
       - Default Proxy
+      - 中转-自动容灾
       - DIRECT
 
 rule-providers:
