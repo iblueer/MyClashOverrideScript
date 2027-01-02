@@ -9,11 +9,11 @@ desc: Maemo Personal Rules
   - DOMAIN-SUFFIX,ac.lunz.cn,DIRECT
   - DOMAIN-SUFFIX,lunztech.cn,DIRECT
   - DOMAIN-SUFFIX,umeng.com,DIRECT
-  - DOMAIN-SUFFIX,kreadoai.com,Default Proxy
+  - DOMAIN-SUFFIX,kreadoai.com,PROXY
   - DOMAIN-SUFFIX,railgun.tech,DIRECT
-  - DOMAIN,sub.maemo.cc,Default Proxy
-  - DOMAIN-SUFFIX,maemo.cc,Default Proxy
-  - DOMAIN-SUFFIX,www.affinity.studio,Default Proxy
-  - DOMAIN-SUFFIX,uspto.report,Default Proxy
+  - DOMAIN,sub.maemo.cc,PROXY
+  - DOMAIN-SUFFIX,maemo.cc,PROXY
+  - DOMAIN-SUFFIX,www.affinity.studio,PROXY
+  - DOMAIN-SUFFIX,uspto.report,PROXY
   - DOMAIN-SUFFIX,flomoapp.com,DIRECT
   - IP-CIDR,8.129.8.190/32,DIRECT,no-resolve

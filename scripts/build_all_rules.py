@@ -13,9 +13,6 @@ PREFERRED_ORDER = [
     "maemoRules.yaml",
     "appstoreRules.yaml",
     "hsbchkRules.yaml",
-    "chromeRules.yaml",
-    "androidRules.yaml",
-    "sukkaRules.yaml",
 ]
 
 
