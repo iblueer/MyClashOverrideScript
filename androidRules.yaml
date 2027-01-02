@@ -3,6 +3,10 @@ name: androidRules
 desc: Android & Mihomo/FlClash specific rules
 
 +rules:
+  # Google Play Store 整体及 Play -pa 接口走独立 Google 分组（置于通配 -pa 规则之前，避免与下载出口分裂）
+  - PROCESS-NAME,com.android.vending,Google
+  - DOMAIN-WILDCARD,play*-pa.googleapis.com,Google
+
   # Mihomo/FlClash 通配兜底（防止 Google 新增同类 -pa 后端接口）
   - DOMAIN-REGEX,^.*-pa\.clients6\.google\.com$,AI
   - DOMAIN-REGEX,^.*-pa\.googleapis\.com$,AI

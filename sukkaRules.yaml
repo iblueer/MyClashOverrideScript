@@ -2,19 +2,6 @@
 name: sukkaRules
 desc: Sukka Ruleset + AI Developer & China Direct Rules
 
-# 独立 Google 分组（默认走美国家宽，与 AI 分组默认一致；供 sukkaRules 的 Google 域名块引用）
-+proxy-groups:
-  - name: Google
-    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
-    type: select
-    proxies:
-      # 只引用订阅里已有的分组（规则本身已依赖这些名字），不引用具体节点名，
-      # 避免订阅重命名节点时导致整个配置校验失败
-      - AI
-      - Default Proxy
-      - 中转-自动容灾
-      - DIRECT
-
 rule-providers:
   lan_non_ip:
     type: http
@@ -300,6 +287,9 @@ rule-providers:
   # 小红书埋点/前端监控被 reject_domainset 拦截后会在代理层挂起堆积，触发 ERR_INSUFFICIENT_RESOURCES 导致帖子加载失败自动收起
   - DOMAIN,t2.xiaohongshu.com,DIRECT
   - DOMAIN,apm-fe.xiaohongshu.com,DIRECT
+  # reject_domainset 包含 +.gvt2.com，会误杀 Google Play / Chrome / GMS 下载与校验；仅保留 beacons 遥测拦截
+  - DOMAIN-WILDCARD,beacons*.gvt?.com,REJECT
+  - DOMAIN-SUFFIX,gvt2.com,Google
   - RULE-SET,reject_domainset,REJECT
   - RULE-SET,reject_non_ip,REJECT
   # B 站部分高码率音频与 AV1/4K 视频流主备全下发 MCDN/PCDN（无 upos 官方 CDN 兜底），避免被 reject_non_ip_no_drop 拦截导致 4004
@@ -327,19 +317,27 @@ rule-providers:
   # 轻量开发仓库 / 流媒体 / Telegram / Microsoft（大文件下载置于 microsoft_non_ip 与 cdn 之前，避免被 DOMAIN-KEYWORD,microsoft 截流）
   - RULE-SET,my_git,Default Proxy
   - RULE-SET,stream_non_ip,Streaming
+  - DOMAIN-SUFFIX,youtu.be,Streaming
 
   # Gemini 及 Google AI 服务继续走 AI（显式置于 Google 块之前，避免被 DOMAIN-KEYWORD,google 截走）
   - DOMAIN-SUFFIX,gemini.google,AI
   - DOMAIN-SUFFIX,gemini.google.com,AI
+  - DOMAIN-SUFFIX,bard.google.com,AI
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI
   - DOMAIN-SUFFIX,aistudio.google.com,AI
+  - DOMAIN-SUFFIX,makersuite.google.com,AI
   - DOMAIN-SUFFIX,deepmind.google,AI
   - DOMAIN-SUFFIX,notebooklm.google,AI
   - DOMAIN-SUFFIX,notebooklm.google.com,AI
+  - DOMAIN-SUFFIX,labs.google,AI
+  - DOMAIN-SUFFIX,labs.google.com,AI
+  - DOMAIN-SUFFIX,jules.google,AI
+  - DOMAIN-SUFFIX,jules.google.com,AI
+  - DOMAIN-SUFFIX,antigravity.google,AI
 
-  # Google 全家桶走独立 Google 分组。置于 stream 之后（googlevideo/youtu.be 归 Streaming），
-  # 但必须置于 cdn_domainset / global_non_ip 之前，否则 DOMAIN-KEYWORD,google 会被兜到 Default Proxy
-  # （中转机房 IP 会被 Google 间歇性重置，Chrome 打不开 Google 即此原因）
+  # Google 全家桶及 Google Play 下载 CDN 走独立 Google 分组（分组定义在基础订阅 YAML 中）。
+  # 置于 stream_non_ip / Gemini 之后，download_domainset / cdn_domainset / global_non_ip 之前，
+  # 确保 YouTube 留给 Streaming、Gemini 留给 AI，且 Play 的 API 与 gvt1/gvt2/xn--ngstr-lra8j 下载 CDN 保持同出口不分裂。
   - DOMAIN-KEYWORD,google,Google
   - DOMAIN-SUFFIX,gmail.com,Google
   - DOMAIN-SUFFIX,gstatic.com,Google
@@ -348,7 +346,10 @@ rule-providers:
   - DOMAIN-SUFFIX,googlesource.com,Google
   - DOMAIN-SUFFIX,recaptcha.net,Google
   - DOMAIN-SUFFIX,blogger.com,Google
-  - DOMAIN-SUFFIX,youtu.be,Streaming
+  - DOMAIN-SUFFIX,gvt1.com,Google
+  - DOMAIN-SUFFIX,gvt3.com,Google
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google
+  - DOMAIN-SUFFIX,android.com,Google
 
   # Telegram / Microsoft（大文件下载置于 microsoft_non_ip 与 cdn 之前，避免被 DOMAIN-KEYWORD,microsoft 截流）
   - RULE-SET,telegram_non_ip,Default Proxy

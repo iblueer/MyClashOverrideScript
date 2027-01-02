@@ -249,35 +249,6 @@ function main(config) {
   }
   );
 
-  const newGroups = [
-    {
-      "name": "Google",
-      "icon": "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png",
-      "type": "select",
-      "proxies": [
-        "AI",
-        "Default Proxy",
-        "中转-自动容灾",
-        "DIRECT"
-      ]
-    }
-  ];
-  config["proxy-groups"] = (() => {
-    const groups = [...(config["proxy-groups"] || [])];
-    let idx = groups.findIndex((g) => g.name === "Microsoft");
-    if (idx === -1) {
-      idx = groups.findIndex((g) => g.name === "Apple");
-      if (idx === -1) {
-        groups.push(...newGroups);
-      } else {
-        groups.splice(idx + 1, 0, ...newGroups);
-      }
-    } else {
-      groups.splice(idx, 0, ...newGroups);
-    }
-    return groups;
-})();
-
   const prependRules = [
     // maemoRules.yaml
     "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT",
@@ -321,6 +292,8 @@ function main(config) {
     "DOMAIN,clients4.google.com,AI",
 
     // androidRules.yaml
+    "PROCESS-NAME,com.android.vending,Google",
+    "DOMAIN-WILDCARD,play*-pa.googleapis.com,Google",
     "DOMAIN-REGEX,^.*-pa\\.clients6\\.google\\.com$,AI",
     "DOMAIN-REGEX,^.*-pa\\.googleapis\\.com$,AI",
     "PROCESS-NAME,com.google.android.apps.bard,AI",
@@ -360,6 +333,8 @@ function main(config) {
     "DOMAIN-SUFFIX,growingio.com,REJECT-DROP",
     "DOMAIN,t2.xiaohongshu.com,DIRECT",
     "DOMAIN,apm-fe.xiaohongshu.com,DIRECT",
+    "DOMAIN-WILDCARD,beacons*.gvt?.com,REJECT",
+    "DOMAIN-SUFFIX,gvt2.com,Google",
     "RULE-SET,reject_domainset,REJECT",
     "RULE-SET,reject_non_ip,REJECT",
     "DOMAIN-SUFFIX,yirujs.com,DIRECT",
@@ -380,13 +355,21 @@ function main(config) {
     "DOMAIN-SUFFIX,ikunai.net,Default Proxy",
     "RULE-SET,my_git,Default Proxy",
     "RULE-SET,stream_non_ip,Streaming",
+    "DOMAIN-SUFFIX,youtu.be,Streaming",
     "DOMAIN-SUFFIX,gemini.google,AI",
     "DOMAIN-SUFFIX,gemini.google.com,AI",
+    "DOMAIN-SUFFIX,bard.google.com,AI",
     "DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI",
     "DOMAIN-SUFFIX,aistudio.google.com,AI",
+    "DOMAIN-SUFFIX,makersuite.google.com,AI",
     "DOMAIN-SUFFIX,deepmind.google,AI",
     "DOMAIN-SUFFIX,notebooklm.google,AI",
     "DOMAIN-SUFFIX,notebooklm.google.com,AI",
+    "DOMAIN-SUFFIX,labs.google,AI",
+    "DOMAIN-SUFFIX,labs.google.com,AI",
+    "DOMAIN-SUFFIX,jules.google,AI",
+    "DOMAIN-SUFFIX,jules.google.com,AI",
+    "DOMAIN-SUFFIX,antigravity.google,AI",
     "DOMAIN-KEYWORD,google,Google",
     "DOMAIN-SUFFIX,gmail.com,Google",
     "DOMAIN-SUFFIX,gstatic.com,Google",
@@ -395,7 +378,10 @@ function main(config) {
     "DOMAIN-SUFFIX,googlesource.com,Google",
     "DOMAIN-SUFFIX,recaptcha.net,Google",
     "DOMAIN-SUFFIX,blogger.com,Google",
-    "DOMAIN-SUFFIX,youtu.be,Streaming",
+    "DOMAIN-SUFFIX,gvt1.com,Google",
+    "DOMAIN-SUFFIX,gvt3.com,Google",
+    "DOMAIN-SUFFIX,xn--ngstr-lra8j.com,Google",
+    "DOMAIN-SUFFIX,android.com,Google",
     "RULE-SET,telegram_non_ip,Default Proxy",
     "RULE-SET,microsoft_cdn_non_ip,DIRECT",
     "DOMAIN-SUFFIX,onecdn.static.microsoft,Download",
